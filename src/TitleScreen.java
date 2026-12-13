@@ -71,6 +71,17 @@ public class TitleScreen extends JPanel implements ActionListener {
     }
 
     /**
+     * Restore the title screen to its initial, waiting state so a "Play
+     * Again?" from the game-over card shows "PRESS ENTER TO START" again and
+     * a fresh Enter can launch a new run. Clears the started latch and restarts
+     * the animation timer that was stopped when a run began.
+     */
+    public void reset() {
+        started = false;
+        if (!timer.isRunning()) timer.start();
+    }
+
+    /**
      * 
      * Loads external font file
      * Defaults to monospaced if font is unreachable

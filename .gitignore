@@ -1,2 +1,8 @@
 /spec.md
 .vscode
+prompts.md
+prompts.txt
+*.class
+*test*
+*Test*
+*junit*

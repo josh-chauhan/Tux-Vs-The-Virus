@@ -33,10 +33,27 @@ public class Main {
             JPanel screens = new JPanel(cards);
             GamePanel panel = new GamePanel(Color.decode("#0a0616"));
 
-            // Title screen: when Enter is pressed, switch to the game
+            // Title screen: when Enter is pressed, switch to the game and start
+            // a fresh run. The panel's loop is started here (not in its
+            // constructor) so it never ticks behind the title screen.
             TitleScreen title = new TitleScreen(() -> {
                 cards.show(screens, "GAME");
+                panel.startGame();
                 panel.requestFocusInWindow(); // so the game gets key presses
+            });
+
+            // Game-over YES: rebuild the title's "started" latch, go back to
+            // the title card, and resume its animation.
+            panel.setOnRestart(() -> {
+                title.reset();
+                cards.show(screens, "TITLE");
+                title.requestFocusInWindow();
+            });
+
+            // Game-over NO: dispose the window and exit the JVM cleanly.
+            panel.setOnQuit(() -> {
+                frame.dispose();
+                System.exit(0);
             });
 
             screens.add(title, "TITLE");

@@ -10,13 +10,13 @@ It changes how the game is played by having the user need to dodge attacks witho
 
 | # | Step | Oracle |
 | --- | --- | --- |
-| 1 | Game loop (timer), window, tile grid renders from a String[] | Eyes |
+| 1 | Title screen (name, goal, controls, start) | Eyes |
 | 2 | Tux moves left/right, with the focus trap handled | Eyes |
 | 3 | Gravity, jump, solid platform collision | Test |
 | 4 | Worm patrols; touching it costs health | Test + Eyes |
 | 5 | Antivirus 'fireball' kills viruses, plus score and packets | Test |
 | 6 | Lose (health = 0) and win (Defeat boss), end screens, restart resets everything | Run + Test |
-| 7 | Title screen (name, goal, controls, start) and HUD (health, score, wave) | Eyes |
+| 7 | HUD (health, score, wave) | Eyes |
 | 8 | Wave 2 layout: Trojan chases Tux + N skip key| Test + Eyes |
 | 9 | Wave 1 and 3 layouts and difficulty ramp (speed, enemy counts) | Run |
 | 10 | Animation: Tux sprite cycle, Enemy movement | Eyes |
